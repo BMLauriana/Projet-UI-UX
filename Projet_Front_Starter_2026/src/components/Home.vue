@@ -7,12 +7,20 @@
       étudiant 3: RABARISON Tiana Mélanie
     </p>
     <button> Démarrer une partie</button>
-    <button> Consulter les précédentes parties</button>
+    <button @click="showStats"> Consulter les précédentes parties</button>
   </div>
 
 </template>
-<script setup>
-
+<script >
+export  default {
+  name: 'Home',
+  methods: {
+    showStats: function() {
+      this.$emit('view-stats');
+      console.log("showStats method called, event emitted");
+    }
+  }
+}
 </script>
 
 <style scoped>
