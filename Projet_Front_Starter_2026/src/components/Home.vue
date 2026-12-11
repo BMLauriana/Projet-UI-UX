@@ -6,12 +6,19 @@
       étudiant 2: BE MANANTSOA Lauriana <br>
       étudiant 3: RABARISON Tiana Mélanie
     </p>
-    <button> Démarrer une partie</button>
+    <button @click="demarer"> Démarrer une partie</button>
     <button> Consulter les précédentes parties</button>
   </div>
 
 </template>
-<script setup>
+<script>
+export default {
+  methods : {
+    demarer(){
+      this.$emit('start-game')
+    }
+  }
+}
 
 </script>
 
