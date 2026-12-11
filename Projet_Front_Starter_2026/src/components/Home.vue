@@ -6,7 +6,7 @@
       étudiant 2: BE MANANTSOA Lauriana <br>
       étudiant 3: RABARISON Tiana Mélanie
     </p>
-    <button> Démarrer une partie</button>
+    <button @click="demarer"> Démarrer une partie</button>
     <button @click="showStats"> Consulter les précédentes parties</button>
   </div>
 
@@ -18,6 +18,9 @@ export  default {
     showStats: function() {
       this.$emit('view-stats');
       console.log("showStats method called, event emitted");
+    },
+    demarer(){
+      this.$emit('start-game')
     }
   }
 }

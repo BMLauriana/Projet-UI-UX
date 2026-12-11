@@ -1,16 +1,16 @@
 <template>
   <main>
     <div   v-if="current_url === 'home'">
-      <Home @view-stats="viewStats"/>
+      <Home @view-stats="viewStats" @start-game="startGame"/>
     </div>
-    <div v-if="current_url === 'game'">
+    <div v-else-if="current_url === 'game'">
       <Game />
     </div>
-    <div v-if="current_url === 'results'">
+    <div  v-else-if="current_url === 'results'">
       <Results @go-back="goBack" />
     </div>
-    <div  v-if="current_url === 'stats'">
-      <Stats @go-back="goBack" />
+    <div v-else-if="current_url === 'stats'">
+      <Stats @go-back="goBack"  />
     </div>
   </main>
 </template>
@@ -24,10 +24,10 @@ import Stats from "./components/Stats.vue";
 export default {
   name: "App",
   components: { Home, Game, Results, Stats },
-  data:  function() {
-    return {
-      current_url: 'home',
-    };
+  data(){
+      return {
+        current_url: 'home',
+      }
   },
   methods: {
     goBack() {
@@ -37,6 +37,9 @@ export default {
       this.current_url = 'stats';
       console.log("viewStats method called, current_url set to 'stats'");
     },
+    startGame(){
+      this.current_url ="game"
+    }
   },
 };
 </script>
