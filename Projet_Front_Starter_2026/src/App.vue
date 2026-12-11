@@ -1,13 +1,15 @@
 <template>
   <main>
-    <h1>Trouver le mot</h1>
-    <p>Le projet est prêt. À vous de jouer !</p>
+    <Home/>
   </main>
 </template>
 
 <script>
+import Home from "./components/Home.vue";
+
 export default {
-  name: 'App'
+  name: 'App',
+  components: {Home}
 }
 </script>
 
