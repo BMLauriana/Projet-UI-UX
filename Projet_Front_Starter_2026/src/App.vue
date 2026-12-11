@@ -19,18 +19,18 @@
 </template>
 
 <script>
-import axios from "axios";
-
 import Home from "./components/Home.vue";
 import Game from "./components/Game.vue";
-import Results from "./components/Results.vue";
+import Results from "./components/Result.vue";
 import Stats from "./components/Stats.vue";
 
 export default {
   name: "App",
   components: { Home, Game, Results, Stats },
-  data: {
-    current_url: "home",
+  function() {
+    return {
+      current_url: 'home',
+    };
   },
   methods: {
     goBack() {
